@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <title>POSONDO GHOR | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">P<span>G</span></div>
+      <p class="eyebrow">POSONDO GHOR</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage your store.</p>
+      <form id="loginForm">
+        <label>Email address</label>
+        <input id="loginEmail" type="email" autocomplete="username" placeholder="admin@example.com" required>
+        <label>Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
+        <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+        <p id="loginError" class="error-text"></p>
+      </form>
+      <p class="login-foot">Secure store administration</p>
+    </div>
+    <div class="login-art">
+      <div class="art-glow"></div>
+      <div class="art-copy"><span class="pill">STORE CONTROL CENTER</span><h2>Everything your<br>business needs.</h2><p>Products, orders, customers and performance — in one place.</p></div>
+      <div class="art-grid"></div>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="brand-mark small">P<span>G</span></div><div><b>POSONDO GHOR</b><small>ADMIN CONSOLE</small></div><button id="closeSidebar" class="icon-btn mobile-only">×</button></div>
+      <div class="store-chip"><span class="live-dot"></span><span>Store workspace</span><span class="chip-tag">LIVE</span></div>
+      <nav id="navMenu" class="side-navigation">
+        <button class="nav-item active" data-page="dashboard"><i>▦</i><span>Dashboard</span></button>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="productMenu"><i>▣</i><span>Product</span><b class="chevron">⌄</b></button><div class="sub-menu" id="productMenu"><button data-page="add-product">Add Product</button><button data-page="products">All Product</button><button data-page="active-products">Active Product</button><button data-page="stock-out-products">Stock Out Product</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="categoryMenu"><i>▤</i><span>Category</span><b class="chevron">⌄</b></button><div class="sub-menu" id="categoryMenu"><button data-page="main-categories">Main Category</button><button data-page="sub-categories">Sub Category</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="orderMenu"><i>🛍</i><span>Order</span><b class="chevron">⌄</b><em class="nav-count" id="pendingCount">0</em></button><div class="sub-menu" id="orderMenu"><button data-page="orders">All Order</button><button data-page="pending-orders">Pending Order</button><button data-page="processing-orders">Processing Order</button><button data-page="shipping-orders">Shipping</button><button data-page="complete-orders">Complete</button><button data-page="return-orders">Return</button><button data-page="cancel-orders">Cancel</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="customerMenu"><i>♙</i><span>Customer</span><b class="chevron">⌄</b></button><div class="sub-menu" id="customerMenu"><button data-page="customers">All Customer</button><button data-page="new-customers">New Customer</button><button data-page="regular-customers">Regular Customer</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="paymentMenu"><i>৳</i><span>Payments</span><b class="chevron">⌄</b></button><div class="sub-menu" id="paymentMenu"><button data-page="payment-accounts">Accounts</button><button data-page="payment-requests">Requests</button><button data-page="payment-approve">Approve</button><button data-page="payment-complete">Complete</button><button data-page="payment-cancel">Cancel</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="accountsMenu"><i>▥</i><span>Accounts</span><b class="chevron">⌄</b></button><div class="sub-menu" id="accountsMenu"><button data-page="income">Income</button><button data-page="expense">Expense</button><button data-page="profit-loss">Profit &amp; Loss</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="inventoryMenu"><i>▧</i><span>Inventory</span><b class="chevron">⌄</b></button><div class="sub-menu" id="inventoryMenu"><button data-page="inventory">Stock</button><button data-page="low-stock">Low Stock</button><button data-page="stock-history">Stock History</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="reportsMenu"><i>⌁</i><span>Reports</span><b class="chevron">⌄</b></button><div class="sub-menu" id="reportsMenu"><button data-page="sales-report">Sales</button><button data-page="products-report">Products</button><button data-page="orders-report">Orders</button><button data-page="finance-report">Finance</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="marketingMenu"><i>％</i><span>Marketing</span><b class="chevron">⌄</b></button><div class="sub-menu" id="marketingMenu"><button data-page="coupons">Coupons</button><button data-page="offers">Offers</button><button data-page="flash-sale">Flash Sale</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="supportMenu"><i>☏</i><span>Support</span><b class="chevron">⌄</b></button><div class="sub-menu" id="supportMenu"><button data-page="support-messages">Messages</button><button data-page="complaints">Complaints</button><button data-page="support-returns">Returns</button></div></div>
+        <div class="nav-group"><button class="nav-item nav-parent" data-menu="settingsMenu"><i>⚙</i><span>Settings</span><b class="chevron">⌄</b></button><div class="sub-menu" id="settingsMenu"><button data-page="admin-settings">Admin</button><button data-page="settings">Setting</button><div class="sub-label">WEBSITE</div><button data-page="website-slider">Slider</button><button data-page="website-banner">Banner</button><button data-page="website-homepage">Homepage</button><button data-page="website-pages">Pages</button><button data-page="website-tag">Tag</button><button data-page="website-themes">Themes</button></div></div>
+      </nav>
+      <div class="sidebar-bottom"><button id="logoutBtn" class="logout-btn">↪ <span>Sign out</span></button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><button id="menuToggle" class="icon-btn mobile-only">☰</button><div><p class="crumb">POSONDO GHOR <span>/</span> <b id="crumbPage">Dashboard</b></p><h2 id="pageTitle">Dashboard overview</h2></div></div>
+        <div class="top-actions"><a class="btn secondary" href="store.html" target="_blank" rel="noopener">↗ View Store</a><div class="date-chip" id="todayLabel">Today</div><button class="icon-btn" id="refreshBtn" title="Refresh">⟳</button><div class="user-menu"><div class="avatar" id="userAvatar">A</div><div><b id="userName">Administrator</b><small>Store admin</small></div></div></div>
+      </header>
+      <section id="pageContent" class="content"></section>
+      <footer class="footer">© <span id="year"></span> POSONDO GHOR <span>•</span> Admin workspace</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="modalRoot"></div>
+  <script>
+    // Show startup/module errors on screen instead of leaving a silent login form.
+    window.addEventListener("error", function (event) {
+      const box = document.getElementById("loginError");
+      if (box) box.textContent = "Dashboard startup error: " + (event.message || "A JavaScript file failed to load. Check GitHub Pages file paths and browser Console.");
+    });
+    window.addEventListener("unhandledrejection", function (event) {
+      const box = document.getElementById("loginError");
+      if (box) box.textContent = "Firebase startup error: " + (event.reason?.message || String(event.reason || "Unknown error"));
+    });
+    window.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("loginForm");
+      if (form) form.addEventListener("submit", function () {
+        const box = document.getElementById("loginError");
+        if (box) box.textContent = "Connecting to Firebase…";
+      });
+    });
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
