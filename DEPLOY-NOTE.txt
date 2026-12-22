@@ -1,0 +1,11 @@
+POSONDO GHOR public website update.
+Tracking page now has ONE input field. Customers may enter either:
+- their order ID (example: PG1234567890), OR
+- the phone number used at checkout.
+Only one is required.
+Publish the included firestore.rules in Firebase Console > Firestore Database > Rules before testing.
+This update does not use Cloud Functions or require Blaze.
+New checkout orders create publicTracking records. Older orders created before this update will not appear in publicTracking automatically.
+
+Support feature: publish the included firestore.rules. Public customers submit supportTickets; admin can view/reply/status-update.
+WhatsApp floating button opens a WhatsApp chat to +8801714120955.
