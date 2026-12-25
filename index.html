@@ -129,31 +129,42 @@
       }
     });
 
-    // Register Service Worker & handle "Install App" button (PWA)
+    // PWA installation: native prompt when available, otherwise show instructions.
     let deferredPrompt = null;
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
+        navigator.serviceWorker.register("./sw.js").catch(function (err) {
+          console.warn("Service worker registration failed:", err);
+        });
       });
     }
     const installBtns = () => document.querySelectorAll(".pwa-install-btn");
+    const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const hideInstall = () => installBtns().forEach(b => b.classList.add("hidden"));
+    if (standalone()) hideInstall();
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      installBtns().forEach(btn => btn.classList.remove("hidden"));
+      installBtns().forEach(b => b.classList.remove("hidden"));
     });
     document.addEventListener("click", async function (e) {
-      const btn = e.target.closest(".pwa-install-btn");
-      if (!btn || !deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === "accepted") {
-        installBtns().forEach(b => b.classList.add("hidden"));
+      const btn = e.target.closest && e.target.closest(".pwa-install-btn");
+      if (!btn) return;
+      if (standalone()) { hideInstall(); return; }
+      if (deferredPrompt) {
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice.outcome === "accepted") hideInstall();
+          return;
+        } catch (err) { console.warn("Install prompt unavailable:", err); }
       }
-      deferredPrompt = null;
+      alert("Install option: Chrome or Edge menu (⋮) > Install app / Add to home screen. On iPhone or iPad: Safari > Share > Add to Home Screen. If the option is missing, open the published HTTPS site in a supported browser.");
     });
     window.addEventListener("appinstalled", function () {
-      installBtns().forEach(btn => btn.classList.add("hidden"));
+      hideInstall();
       deferredPrompt = null;
     });
   </script>
