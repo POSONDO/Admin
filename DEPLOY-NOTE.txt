@@ -1,7 +1,0 @@
-POSONDO GHOR admin panel.
-Publish these admin files to the existing admin hosting root.
-Order status changes are mirrored to the publicTracking collection.
-Publish firestore.rules from this package in Firebase Console > Firestore Database > Rules.
-No Cloud Function or Blaze plan is used.
-
-Support feature: publish the included firestore.rules. Public customers submit supportTickets; admin can view/reply/status-update.
